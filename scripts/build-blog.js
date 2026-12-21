@@ -259,7 +259,7 @@ function buildIndex(shell, posts) {
     ? `<a class="blog-card featured" href="/blog/${p.slug}">
 ${p.heroImage ? `<div class="blog-feat-img"><img src="${p.heroImage}" alt="${esc(p.title)}" loading="eager"></div>` : ''}
 <div class="blog-feat-body">
-${p.tag ? `<span class="blog-tag">${esc(p.tag)}</span>` : ''}
+${p.tag ? `<span class="blog-tag tag-${String(p.tag).toLowerCase().replace(/[^a-z]+/g,'-')}">${esc(p.tag)}</span>` : ''}
 <h2>${esc(p.title)}</h2>
 <p>${esc(p.description)}</p>
 <div class="blog-card-meta">${esc(p.author)} · ${fmtDate(p.date)} · ${p.readMinutes} min read</div>
@@ -267,7 +267,7 @@ ${p.tag ? `<span class="blog-tag">${esc(p.tag)}</span>` : ''}
 </a>`
     : `<a class="blog-card" href="/blog/${p.slug}">
 ${p.heroImage ? `<div class="blog-card-img"><img src="${p.heroImage}" alt="${esc(p.title)}" loading="lazy"></div>` : ''}
-${p.tag ? `<span class="blog-tag">${esc(p.tag)}</span>` : ''}
+${p.tag ? `<span class="blog-tag tag-${String(p.tag).toLowerCase().replace(/[^a-z]+/g,'-')}">${esc(p.tag)}</span>` : ''}
 <h2>${esc(p.title)}</h2>
 <p>${esc(p.description)}</p>
 <div class="blog-card-meta">${esc(p.author)} · ${fmtDate(p.date)} · ${p.readMinutes} min read</div>
@@ -328,7 +328,7 @@ function buildPost(shell, p, older, newer, posts) {
   const body = `<main class="blog-article">
 <article>
 <header class="blog-article-head">
-${p.tag ? `<span class="blog-tag">${esc(p.tag)}</span>` : ''}
+${p.tag ? `<span class="blog-tag tag-${String(p.tag).toLowerCase().replace(/[^a-z]+/g,'-')}">${esc(p.tag)}</span>` : ''}
 <h1>${esc(p.title)}</h1>
 <div class="blog-article-meta">${esc(p.author)} · ${fmtDate(p.date)} · ${p.readMinutes} min read</div>
 </header>
