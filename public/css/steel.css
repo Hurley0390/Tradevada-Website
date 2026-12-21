@@ -541,7 +541,7 @@ h2>.num,h3>.num,.step-num{background:#16131f!important;color:#fff!important;bord
 /* pills: colored, white text */
 .eyebrow,.blog-eyebrow,.pre-tag,.badge,.badge-free{background:linear-gradient(135deg,#7c3aed,#5b21b6)!important;border:0!important;color:#fff!important;box-shadow:0 8px 18px -10px rgba(91,33,182,.7)!important}
 .deep-tag,.dtag{background:linear-gradient(135deg,#7c3aed,#5b21b6)!important;border:0!important;color:#fff!important}
-.deep-tag.t-pack,.detail.flip .dtag{background:linear-gradient(135deg,#2563eb,#1d4ed8)!important}
+.deep-tag.t-plume,.detail.flip .dtag{background:linear-gradient(135deg,#2563eb,#1d4ed8)!important}
 .deep-tag.t-pulse{background:linear-gradient(135deg,#0891b2,#0e7490)!important}
 .deep-tag .d,.dtag .dot,.eyebrow .dot{background:#fff!important;box-shadow:0 0 8px rgba(255,255,255,.8)!important}
 .st-kicker{background:linear-gradient(135deg,#2e1065,#6d28d9)!important;border:0!important}
@@ -554,8 +554,8 @@ h2>.num,h3>.num,.step-num{background:#16131f!important;color:#fff!important;bord
 .blog-tag.tag-market-trends{background:var(--c2)!important}
 .blog-tag.tag-trade-analysis{background:#ea580c!important}
 .blog-tag.tag-journaling{background:#db2777!important}
-.tag:not(.tag-wolf){background:linear-gradient(135deg,#2563eb,#1d4ed8)!important;border:0!important}
-.tag.tag-wolf{background:linear-gradient(135deg,#7c3aed,#5b21b6)!important;border:0!important}
+.tag:not(.tag-signature){background:linear-gradient(135deg,#2563eb,#1d4ed8)!important;border:0!important}
+.tag.tag-signature{background:linear-gradient(135deg,#7c3aed,#5b21b6)!important;border:0!important}
 .pill.soon,.bcard.soon .pill{background:linear-gradient(135deg,#64748b,#475569)!important;color:#fff!important}
 /* icons: colored tiles */
 .ico,.fcard .ico,.feature-card .ico,.principle .ico,.cat-card .ic,.info-row .ico,.way .ico,.support-panel .ico,.st-snap-ico{background:linear-gradient(135deg,#8b5cf6,#6d28d9)!important;border:0!important;box-shadow:0 10px 20px -10px rgba(91,33,182,.7)!important}
