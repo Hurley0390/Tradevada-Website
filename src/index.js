@@ -61,6 +61,10 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
+    if (url.pathname === "/checkout" || url.pathname === "/checkout.html") {
+      return Response.redirect(url.origin + "/pricing.html", 301);
+    }
+
     if (url.pathname === "/api/contact") {
       return handleContact(request, env);
     }

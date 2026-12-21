@@ -33,7 +33,7 @@ function loadShell() {
   const styles = (src.match(/<style[\s\S]*?<\/style>/g) || []).join('\n');
   const navMatch = src.match(/<nav class="top"[\s\S]*?<\/nav>/);
   const footMatch = src.match(/<footer[\s\S]*?<\/footer>/);
-  const fontLinks = (src.match(/<link[^>]*(fonts\.googleapis|fonts\.gstatic)[^>]*>/g) || []).join('\n');
+  const fontLinks = (src.match(/<link[^>]*(\/fonts\/|fonts\.css)[^>]*>/g) || []).join('\n');
   const iconLinks = (src.match(/<link[^>]*(icon|apple-touch)[^>]*>/g) || []).join('\n');
   const gaMatch = src.match(/<script async src="https:\/\/www\.googletagmanager\.com[^>]*><\/script>\s*<script>[\s\S]*?<\/script>/);
   const ga = gaMatch ? gaMatch[0] : '';
@@ -41,15 +41,15 @@ function loadShell() {
   const absolutize = html => html
     .replace(/href="(?!https?:|\/|#|mailto:)([^"]+)"/g, 'href="/$1"')
     .replace(/src="(?!https?:|\/|data:)([^"]+)"/g, 'src="/$1"');
-  return {styles, nav: absolutize(navMatch[0]), footer: absolutize(footMatch[0]), fontLinks, iconLinks, ga};
+  return {styles, nav: absolutize(navMatch[0]), footer: absolutize(footMatch[0]), fontLinks, iconLinks: absolutize(iconLinks), ga};
 }
 
 const BLOG_CSS = `<style>
 .blog-main{max-width:1060px;margin:0 auto;padding:26px 22px 64px}
 .blog-hero{text-align:center;padding:10px 0 24px;position:relative;margin:0}
-.blog-hero .blog-eyebrow{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:0.22em;text-transform:uppercase;color:#fff;background:var(--primary-soft);border:1px solid rgba(124,58,237,.25);border-radius:999px;padding:6px 14px;margin-bottom:16px}
+.blog-hero .blog-eyebrow{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:0.22em;text-transform:uppercase;color:#fff;background:var(--primary-soft);border:1px solid rgba(190,197,207,.25);border-radius:999px;padding:6px 14px;margin-bottom:16px}
 .blog-hero h1{font-size:46px;font-weight:800;letter-spacing:-0.035em;margin:0 0 12px;color:var(--text);line-height:1.12}
-.blog-hero h1 .accent{background:linear-gradient(135deg,#9b6cff 0,#7c3aed 55%,#6516d9 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.blog-hero h1 .accent{background:linear-gradient(135deg,#d2d6dc 0,#aab1bb 55%,#91959b 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .blog-hero p{color:var(--muted);font-size:16px;margin:0}
 .blog-hero-banner{margin:0 0 36px;border-radius:18px;overflow:hidden;border:1px solid var(--border);box-shadow:0 22px 54px -22px rgba(12,14,38,0.35)}
 .blog-hero-banner img{width:100%;height:300px;object-fit:cover;display:block}
@@ -59,29 +59,29 @@ const BLOG_CSS = `<style>
 .blog-card-img{margin:-22px -22px 4px;height:170px;overflow:hidden;border-bottom:1px solid var(--border)}
 .blog-card-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
 .blog-card:hover .blog-card-img img{transform:scale(1.04)}
-.blog-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#9b6cff,#7c3aed 60%,transparent);opacity:0;transition:opacity .15s}
-.blog-card:hover{border-color:var(--primary);transform:translateY(-3px);box-shadow:0 22px 48px -16px rgba(124,58,237,.35)}
+.blog-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#d2d6dc,#aab1bb 60%,transparent);opacity:0;transition:opacity .15s}
+.blog-card:hover{border-color:var(--primary);transform:translateY(-3px);box-shadow:0 22px 48px -16px rgba(190,197,207,.35)}
 .blog-card:hover::before{opacity:1}
 .blog-card h2{font-size:19px;font-weight:800;letter-spacing:-0.02em;line-height:1.3;color:var(--text);margin:0}
 .blog-card p{color:var(--muted);font-size:13.5px;line-height:1.55;margin:0;flex:1}
 .blog-card-meta{color:var(--dim);font-size:11.5px;font-weight:600}
-.blog-card.featured{grid-column:1 / -1;flex-direction:row;align-items:stretch;gap:0;padding:0;background:linear-gradient(135deg,rgba(124,58,237,.07),var(--panel) 55%)}
+.blog-card.featured{grid-column:1 / -1;flex-direction:row;align-items:stretch;gap:0;padding:0;background:linear-gradient(135deg,rgba(190,197,207,.07),var(--panel) 55%)}
 .blog-card.featured .blog-feat-img{flex:0 0 42%;overflow:hidden}
 .blog-card.featured .blog-feat-img img{width:100%;height:100%;object-fit:cover;display:block;min-height:280px;transition:transform .25s}
 .blog-card.featured:hover .blog-feat-img img{transform:scale(1.03)}
 .blog-card.featured .blog-feat-body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:30px 32px}
 .blog-card.featured h2{font-size:28px;letter-spacing:-0.03em;line-height:1.2}
 .blog-card.featured p{font-size:15px;line-height:1.6}
-.blog-card.featured .blog-feat-arrow{flex-shrink:0;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#9b6cff 0,#7c3aed 52%,#6516d9 100%);color:#fff;font-size:22px;box-shadow:0 12px 32px -12px rgba(124,58,237,.85)}
+.blog-card.featured .blog-feat-arrow{flex-shrink:0;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#d2d6dc 0,#aab1bb 52%,#91959b 100%);color:#fff;font-size:22px;box-shadow:0 12px 32px -12px rgba(190,197,207,.85)}
 @media (max-width:899px){.blog-card.featured{flex-direction:column;align-items:stretch}.blog-card.featured .blog-feat-img{flex:none;max-height:220px}.blog-card.featured .blog-feat-img img{min-height:0;height:220px}.blog-card.featured .blog-feat-arrow{display:none}.blog-card.featured h2{font-size:22px}}
-.blog-tag{align-self:flex-start;display:inline-block;padding:3px 10px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--primary-soft);color:#fff;border:1px solid rgba(124,58,237,.30)}
+.blog-tag{align-self:flex-start;display:inline-block;padding:3px 10px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--primary-soft);color:#fff;border:1px solid rgba(190,197,207,.30)}
 .blog-article{max-width:700px;margin:0 auto;padding:46px 22px 70px}
 .blog-article-head{margin-bottom:26px}
 .blog-article-hero{margin:0 0 28px;border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:0 14px 38px -18px rgba(12,14,38,0.18)}
 .blog-article-hero img{width:100%;height:auto;display:block}
 .blog-article-head h1{font-size:34px;font-weight:800;line-height:1.22;letter-spacing:-0.03em;margin:12px 0 10px;color:var(--text)}
 .blog-article-meta{color:var(--dim);font-size:13px}
-.blog-article-body{font-size:18px;line-height:1.7;color:rgba(232,234,237,.8)}
+.blog-article-body{font-size:18px;line-height:1.7;color:rgba(31,27,43,.86)}
 .blog-article-body h2{font-size:25px;font-weight:800;letter-spacing:-0.02em;color:var(--text);margin:36px 0 14px;line-height:1.3}
 .blog-article-body h3{font-size:19px;font-weight:700;color:var(--text);margin:28px 0 10px}
 .blog-article-body p{margin:0 0 18px}
@@ -109,7 +109,7 @@ const BLOG_CSS = `<style>
 .blog-pagenav a:hover{color:var(--primary)}
 @media (max-width:899px){.blog-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:599px){.blog-grid{grid-template-columns:1fr}.blog-hero h1{font-size:30px}.blog-article-head h1{font-size:27px}.blog-article-body{font-size:16.5px}}
-.blog-news{margin:56px 0 8px;padding:34px 30px;border:1px solid var(--border-strong);border-radius:18px;background:linear-gradient(135deg,rgba(124,58,237,.10),rgba(124,58,237,.03))}
+.blog-news{margin:56px 0 8px;padding:34px 30px;border:1px solid var(--border-strong);border-radius:18px;background:linear-gradient(135deg,rgba(190,197,207,.10),rgba(190,197,207,.03))}
 .blog-news-inner{max-width:560px;margin:0 auto;text-align:center}
 .blog-news h2{font-size:24px;font-weight:800;letter-spacing:-0.02em;color:var(--text);margin:0 0 8px}
 .blog-news p{color:var(--muted);font-size:14.5px;line-height:1.6;margin:0 0 20px}
@@ -177,7 +177,7 @@ function page(shell, {title, metaHtml, bodyHtml}) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <title>${esc(title)}</title>
 ${metaHtml}
 ${shell.ga}
@@ -185,6 +185,7 @@ ${shell.iconLinks}
 ${shell.fontLinks}
 ${shell.styles}
 ${BLOG_CSS}
+<link rel="stylesheet" href="/css/steel.css?v=1">
 </head>
 <body>
 ${shell.nav}
