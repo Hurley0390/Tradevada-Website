@@ -185,7 +185,7 @@ ${shell.iconLinks}
 ${shell.fontLinks}
 ${shell.styles}
 ${BLOG_CSS}
-<link rel="stylesheet" href="/css/steel.css?v=4">
+<link rel="stylesheet" href="/css/steel.css?v=5">
 </head>
 <body>
 ${shell.nav}
