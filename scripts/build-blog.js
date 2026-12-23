@@ -9,7 +9,7 @@ const SITEMAP = path.join(ROOT, 'public', 'sitemap.xml');
 const SHELL_SOURCE = path.join(ROOT, 'public', 'about.html');
 const BASE_URL = 'https://tradevada.com';
 const SIGNUP_URL = 'https://app.tradevada.com/signup';
-const DEFAULT_OG = '/img/blog/og-default.png';
+const DEFAULT_OG = '/img/blog/og-quill.png';
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -186,7 +186,7 @@ ${shell.iconLinks}
 ${shell.fontLinks}
 ${shell.styles}
 ${BLOG_CSS}
-<link rel="stylesheet" href="/css/steel.css?v=5">
+<link rel="stylesheet" href="/css/steel.css?v=6">
 </head>
 <body>
 ${shell.nav}

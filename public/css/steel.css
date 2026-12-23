@@ -691,7 +691,8 @@ footer .col h5,.tvf .col h5{color:#16131f!important}
 .bd-frame{box-shadow:0 20px 50px -34px rgba(16,16,20,.3)!important}
 ::selection{background:#e4e4e7;color:#16131f}
 .stamp,span.stamp{color:#71717a!important}
-.ico-img img{filter:grayscale(1) contrast(1.05)!important}
+.fgrid .fcard .ico.ico-img,.ico.ico-img{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:50%!important;width:52px!important;height:52px!important;overflow:visible!important}
+.ico-img img{filter:drop-shadow(0 4px 10px rgba(16,16,20,.35))!important;border-radius:50%}
 .hero-feather{display:none!important}
 :root{--bg-2:#f7f7f8;--panel-2:#f4f4f5}
 /* ===== interactive ===== */
