@@ -20,7 +20,10 @@
     a.removeAttribute("href");
     a.setAttribute("aria-disabled", "true");
     a.setAttribute("tabindex", "-1");
-    a.style.opacity = ".5";
+    // Solid dark with white text: the faded ghost button was unreadable.
+    ["background", "#16161c", "border-color", "#16161c", "color", "#fff", "box-shadow", "none", "opacity", "1"].forEach(function (v, i, arr) {
+      if (i % 2 === 0) a.style.setProperty(v, arr[i + 1], "important");
+    });
     a.style.pointerEvents = "none";
     a.style.cursor = "default";
   }
@@ -29,7 +32,8 @@
     a.setAttribute("href", a.getAttribute("data-href"));
     a.removeAttribute("aria-disabled");
     a.removeAttribute("tabindex");
-    a.style.opacity = a.style.pointerEvents = a.style.cursor = "";
+    ["background", "border-color", "color", "box-shadow", "opacity"].forEach(function (k) { a.style.removeProperty(k); });
+    a.style.pointerEvents = a.style.cursor = "";
   }
   links.forEach(close);
   document.addEventListener("click", function (e) {
