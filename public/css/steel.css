@@ -614,7 +614,7 @@ body{background:#fff!important}
 .section-head .section-eyebrow{color:var(--grey-t)!important}
 .section-head .section-eyebrow::before,.section-head .section-eyebrow::after{background:var(--grey-3)!important}
 /* pills, tags, chips: ink with white text */
-.eyebrow,.blog-eyebrow,.pre-tag,.badge,.badge-free,.deep-tag,.deep-tag.t-pack,.deep-tag.t-pulse,.dtag,.detail.flip .dtag,.st-kicker,.price-savings,.blog-tag,.blog-tag[class*=tag-],.tag,.tag.tag-wolf,.tag:not(.tag-wolf),.bd-chips li,.bd-chips li:nth-child(n){background:#2a2733!important;border:0!important;color:#fff!important;box-shadow:none!important}
+.eyebrow,.blog-eyebrow,.pre-tag,.badge,.badge-free,.deep-tag,.deep-tag.t-pulse,.dtag,.detail.flip .dtag,.st-kicker,.price-savings,.blog-tag,.blog-tag[class*=tag-],.tag,.tag,.bd-chips li,.bd-chips li:nth-child(n){background:#2a2733!important;border:0!important;color:#fff!important;box-shadow:none!important}
 .pill.soon,.bcard.soon .pill{background:#71717a!important}
 .ink-line path{stroke:#4c1d95!important}
 /* icons */

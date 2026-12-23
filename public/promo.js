@@ -6,7 +6,7 @@
   var API = "https://app.tradevada.com/api/promo-status";
   var MAP = {
     proPlan: { m: "monthly", y: "yearly" },
-    signaturePlan: { m: "wolfpack_monthly", y: "wolfpack_yearly" }
+    signaturePlan: { m: "signature_monthly", y: "signature_yearly" }
   };
   fetch(API).then(function (r) { return r.json(); }).then(function (p) {
     if (!p || !p.active || !p.plans) return;
