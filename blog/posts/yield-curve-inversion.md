@@ -1,5 +1,6 @@
 ---
 title: Yield curve inversion explained: why traders care about 2s vs. 10s
+seo_title: Yield Curve Inversion Explained for Traders
 slug: yield-curve-inversion
 description: A yield curve inversion has predicted every U.S. recession for 50 years. What it actually is, why it works, and how to read it without panicking.
 date: 2026-06-12

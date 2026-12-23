@@ -1,5 +1,6 @@
 ---
 title: Paper trading vs. small real money: which one actually teaches you
+seo_title: Paper Trading vs. Small Real Money: Which Teaches More
 slug: paper-vs-small-real-money
 description: Paper trading teaches you the mechanics. Small real money teaches you the emotions. You need both - in the right order - and most people skip the second.
 date: 2026-06-12

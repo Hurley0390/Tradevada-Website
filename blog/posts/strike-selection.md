@@ -1,5 +1,6 @@
 ---
 title: Strike selection: how delta, DTE, and your account size pick the strike for you
+seo_title: Strike Selection: Delta, DTE and Account Size
 slug: strike-selection
 description: The right strike isn't the one with the highest premium. It's the one that matches your conviction, your account, and how much pain you can stand at assignment.
 date: 2026-06-12

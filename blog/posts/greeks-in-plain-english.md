@@ -1,7 +1,9 @@
 ---
 title: Understanding the Greeks: Delta, Theta, Gamma, Vega in plain English
+seo_title: The Options Greeks in Plain English
 slug: greeks-in-plain-english
 description: Four numbers that tell you how an option will move. What they actually measure, how to read them as risk, and which one matters most for the strategy you're running.
+meta_description: Delta, theta, gamma and vega in plain English: what each one measures, how to read them as risk, and which one matters most for your strategy.
 date: 2026-06-12
 tag: Options Education
 read_minutes: 6

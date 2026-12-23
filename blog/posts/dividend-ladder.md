@@ -1,7 +1,9 @@
 ---
 title: Building a dividend ladder: getting paid quarterly without thinking about it
+seo_title: How to Build a Dividend Ladder for Quarterly Income
 slug: dividend-ladder
 description: A boring portfolio of staggered dividend payers can throw off monthly income that compounds for decades. The mechanics are simple. The patience is the hard part.
+meta_description: A portfolio of staggered dividend payers can pay you every month and compound for decades. How to build the ladder, and why patience is the hard part.
 date: 2026-06-12
 tag: Stocks
 read_minutes: 8

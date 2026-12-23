@@ -1,7 +1,9 @@
 ---
 title: Revenge trading: the trap after every losing day and how to spot it in yourself
+seo_title: Revenge Trading: How to Spot It and Stop It
 slug: revenge-trading
 description: You lose money. You feel like you need to "make it back today." The trade you take next is almost always your worst. Here's why - and the simple rule that stops it.
+meta_description: Lose money, then feel you must make it back today: the next trade is usually your worst. Why revenge trading happens and the simple rule that stops it.
 date: 2026-06-12
 tag: Trading Psychology
 read_minutes: 5

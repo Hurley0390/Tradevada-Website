@@ -1,5 +1,6 @@
 ---
 title: Sector rotation: why money flows from tech to energy and back
+seo_title: Sector Rotation: Why Money Moves Between Sectors
 slug: sector-rotation
 description: Markets don't move all together. Capital rotates between sectors based on the economic cycle. Knowing where you are in the cycle tells you what to overweight.
 date: 2026-06-12

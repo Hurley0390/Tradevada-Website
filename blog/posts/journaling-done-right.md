@@ -1,5 +1,6 @@
 ---
 title: Journaling done right: turning random trades into a pattern you can study
+seo_title: Trade Journaling Done Right: Find Your Patterns
 slug: journaling-done-right
 description: A bad journal is a list of trades. A good journal is a map of your decision-making. Here's what to actually write down - and what to ignore.
 date: 2026-06-12

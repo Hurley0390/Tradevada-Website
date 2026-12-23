@@ -1,5 +1,6 @@
 ---
 title: Reading earnings reports: what actually moves the stock
+seo_title: How to Read Earnings Reports: What Moves a Stock
 slug: reading-earnings-reports
 description: EPS beats don't move stocks - guidance, margins, and forward commentary do. A practical guide to skimming earnings for what matters in the next 24 hours.
 date: 2026-06-12

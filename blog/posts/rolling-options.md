@@ -1,5 +1,6 @@
 ---
 title: Rolling options: when to roll, when to take assignment, when to walk away
+seo_title: Rolling Options: When to Roll or Take Assignment
 slug: rolling-options
 description: You sold a put and now it's under your strike. Rolling for credit can rescue the trade - or quietly bury it. The decision framework matters more than the move.
 date: 2026-06-12

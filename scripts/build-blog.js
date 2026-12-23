@@ -105,8 +105,37 @@ const BLOG_CSS = `<style>
 .blog-related h2{font-size:15px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--text);margin:0 0 10px}
 .blog-related a{display:block;color:var(--primary);font-size:14.5px;font-weight:600;text-decoration:none;padding:7px 0;border-bottom:1px solid var(--border)}
 .blog-related a:hover{text-decoration:underline}
+.blog-related h2{margin-bottom:12px}
+.blog-rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.blog-related a.blog-rel-card{display:flex;flex-direction:column;padding:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--panel);color:var(--text);text-decoration:none;transition:border-color .15s,transform .15s}
+.blog-related a.blog-rel-card:hover{border-color:var(--border-strong);transform:translateY(-2px);text-decoration:none}
+.blog-rel-card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;border-bottom:1px solid var(--border)}
+.blog-rel-body{display:flex;flex-direction:column;gap:5px;padding:10px 12px 12px;flex:1}
+.blog-rel-tag{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.blog-rel-title{font-size:14px;font-weight:700;line-height:1.3;color:var(--text)}
+.blog-rel-meta{margin-top:auto;font-size:11.5px;color:var(--dim)}
+@media (max-width:599px){.blog-rel-grid{grid-template-columns:1fr 1fr}.blog-related .blog-rel-grid > a.blog-rel-card:nth-child(3){display:none}}
+.blog-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:12.5px;color:var(--dim);margin:0 0 14px}
+.blog-crumbs a{color:var(--muted);text-decoration:none}
+.blog-crumbs a:hover{color:var(--text)}
+.blog-toc{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px 18px;margin:0 0 26px}
+.blog-toc-hd{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.blog-toc ol{margin:0;padding-left:20px;columns:2;column-gap:28px}
+.blog-toc li{font-size:14px;line-height:1.45;margin:0 0 6px;break-inside:avoid;color:var(--dim)}
+.blog-toc a{color:var(--text);text-decoration:none}
+.blog-toc a:hover{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:599px){.blog-toc ol{columns:1}}
+.blog-article-body h2[id]{scroll-margin-top:84px}
+.blog-tool{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:3px;align-items:baseline;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px 20px;margin:30px 0 0;text-decoration:none;transition:border-color .15s}
+.blog-tool:hover{border-color:var(--border-strong)}
+.blog-tool-k{grid-row:1 / span 2;align-self:center;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--c1,#17181d);border-radius:999px;padding:5px 11px}
+.blog-tool-n{font-size:16px;font-weight:800;color:var(--text)}
+.blog-tool-b{font-size:13.5px;color:var(--muted);line-height:1.5}
+@media (max-width:599px){.blog-tool{grid-template-columns:1fr;row-gap:6px;padding:14px 16px}.blog-tool-k{grid-row:auto;justify-self:start}}
 .blog-pagenav{display:flex;justify-content:space-between;gap:14px;margin-top:34px;padding-top:22px;border-top:1px solid var(--border)}
-.blog-pagenav a{color:var(--muted);font-size:13.5px;font-weight:600;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none}
+.blog-pagenav a{color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.4;max-width:46%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-decoration:none}
+.blog-pagenav a:last-child:not(:first-child){text-align:right}
+nav.blog-pagenav a{overflow:hidden!important}
 .blog-pagenav a:hover{color:var(--primary)}
 @media (max-width:899px){.blog-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:599px){.blog-grid{grid-template-columns:1fr}.blog-hero h1{font-size:30px}.blog-article-head h1{font-size:27px}.blog-article-body{font-size:16.5px}}
@@ -205,6 +234,56 @@ function fmtDate(d) {
   return `${months[parseInt(m[2], 10) - 1]} ${parseInt(m[3], 10)}, ${m[1]}`;
 }
 
+function imgSize(rel) {
+  try {
+    const b = fs.readFileSync(path.join(ROOT, 'public', rel.replace(/^\//, '')));
+    if (b[0] === 0x89 && b[1] === 0x50) return {w: b.readUInt32BE(16), h: b.readUInt32BE(20)};
+    if (b[0] === 0xff && b[1] === 0xd8) {
+      let i = 2;
+      while (i < b.length) {
+        if (b[i] !== 0xff) { i++; continue; }
+        const m = b[i + 1], len = b.readUInt16BE(i + 2);
+        if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return {w: b.readUInt16BE(i + 7), h: b.readUInt16BE(i + 5)};
+        i += 2 + len;
+      }
+    }
+  } catch (e) {}
+  return null;
+}
+
+function slugify(t) {
+  return String(t).toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+}
+
+function withToc(html) {
+  const seen = {};
+  const heads = [];
+  const out = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (m, inner) => {
+    let id = slugify(inner) || 'section';
+    if (seen[id]) id += '-' + (++seen[id]); else seen[id] = 1;
+    heads.push({id, text: inner.replace(/<[^>]+>/g, '')});
+    return `<h2 id="${id}">${inner}</h2>`;
+  });
+  if (heads.length < 3) return {html: out, toc: ''};
+  const toc = `<nav class="blog-toc" aria-label="On this page"><div class="blog-toc-hd">On this page</div><ol>${heads.map(h => `<li><a href="#${h.id}">${h.text}</a></li>`).join('')}</ol></nav>`;
+  return {html: out, toc};
+}
+
+const TOOLS = {
+  csp: {href: '/cash-secured-put-calculator', name: 'Cash-Secured Put Calculator', blurb: 'Return on capital, annualized yield and breakeven for any put before you sell it.'},
+  calc: {href: '/tools', name: 'Free options calculators', blurb: 'Covered call return, roll credit and new breakeven, and the expected move from IV.'},
+  guide: {href: '/wheel-guide', name: 'The Wheel Strategy Guide', blurb: 'Every step of the wheel, from the first put to shares called away, in one page.'},
+  lessons: {href: '/lessons', name: '119 short trading lessons', blurb: 'Options, fundamentals and trading psychology in plain English, two minutes each.'},
+};
+
+function pickTool(p) {
+  const k = (p.slug + ' ' + p.title).toLowerCase();
+  if (/cash-secured|csp|\bput\b|annualized/.test(k)) return TOOLS.csp;
+  if (/covered call|roll|iv |iv-rank|volatility|theta|greek|strike|sell options|premium|income/.test(k)) return TOOLS.calc;
+  if (/wheel/.test(k)) return TOOLS.guide;
+  return TOOLS.lessons;
+}
+
 function heroExists(rel) {
   if (!rel) return false;
   return fs.existsSync(path.join(ROOT, 'public', rel.replace(/^\//, '')));
@@ -226,6 +305,8 @@ function loadPosts() {
       title: meta.title || slug.replace(/-/g, ' '),
       seoTitle: meta.seo_title || meta.title || slug.replace(/-/g, ' '),
       description: meta.description || '',
+      metaDescription: meta.meta_description || meta.description || '',
+      updated: meta.updated || meta.date || '',
       date: meta.date || '',
       tag: meta.tag || '',
       author: meta.author || 'Tradevada',
@@ -239,27 +320,46 @@ function loadPosts() {
   return posts;
 }
 
-function seoMeta({title, description, url, ogImage, type, published}) {
+function seoMeta({title, description, url, ogImage, type, published, modified, section}) {
+  const og = imgSize(ogImage);
   let m = `<meta name="description" content="${esc(description)}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="${url}">
 <meta property="og:site_name" content="Tradevada">
 <meta property="og:type" content="${type}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${BASE_URL}${ogImage}">
+<meta property="og:image" content="${BASE_URL}${ogImage}">${og ? `\n<meta property="og:image:width" content="${og.w}">\n<meta property="og:image:height" content="${og.h}">` : ''}
 <meta property="og:url" content="${url}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${BASE_URL}${ogImage}">`;
   if (published) m += `\n<meta property="article:published_time" content="${published}">`;
+  if (modified) m += `\n<meta property="article:modified_time" content="${modified}">`;
+  if (section) m += `\n<meta property="article:section" content="${esc(section)}">`;
   return m;
 }
+
+function dims(rel) {
+  const d = imgSize(rel);
+  return d ? ` width="${d.w}" height="${d.h}"` : '';
+}
+
+function ldTag(obj) {
+  return `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
+}
+
+function crumbLd(items) {
+  return {'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((it, i) => ({'@type': 'ListItem', position: i + 1, name: it[0], item: BASE_URL + it[1]}))};
+}
+
+const PUBLISHER = {'@type': 'Organization', name: 'Tradevada', url: BASE_URL, logo: {'@type': 'ImageObject', url: BASE_URL + '/icon-512.png'}};
 
 function buildIndex(shell, posts) {
   const cards = posts.map((p, i) => i === 0
     ? `<a class="blog-card featured" href="/blog/${p.slug}">
-${p.heroImage ? `<div class="blog-feat-img"><img src="${p.heroImage}" alt="${esc(p.title)}" loading="eager"></div>` : ''}
+${p.heroImage ? `<div class="blog-feat-img"><img src="${p.heroImage}" alt="${esc(p.title)}" loading="eager" fetchpriority="high"${dims(p.heroImage)}></div>` : ''}
 <div class="blog-feat-body">
 ${p.tag ? `<span class="blog-tag tag-${String(p.tag).toLowerCase().replace(/[^a-z]+/g,'-')}">${esc(p.tag)}</span>` : ''}
 <h2>${esc(p.title)}</h2>
@@ -268,14 +368,14 @@ ${p.tag ? `<span class="blog-tag tag-${String(p.tag).toLowerCase().replace(/[^a-
 </div>
 </a>`
     : `<a class="blog-card" href="/blog/${p.slug}">
-${p.heroImage ? `<div class="blog-card-img"><img src="${p.heroImage}" alt="${esc(p.title)}" loading="lazy"></div>` : ''}
+${p.heroImage ? `<div class="blog-card-img"><img src="${p.heroImage}" alt="${esc(p.title)}" loading="lazy" decoding="async"${dims(p.heroImage)}></div>` : ''}
 ${p.tag ? `<span class="blog-tag tag-${String(p.tag).toLowerCase().replace(/[^a-z]+/g,'-')}">${esc(p.tag)}</span>` : ''}
 <h2>${esc(p.title)}</h2>
 <p>${esc(p.description)}</p>
 <div class="blog-card-meta">${esc(p.author)} · ${fmtDate(p.date)} · ${p.readMinutes} min read</div>
 </a>`).join('\n');
   const mainHero = heroExists('/img/blog/blog-hero.jpg')
-    ? `<div class="blog-hero-banner"><img src="/img/blog/blog-hero.jpg" alt="The Tradevada Blog" loading="eager"></div>`
+    ? `<div class="blog-hero-banner"><img src="/img/blog/blog-hero.jpg" alt="The Tradevada Blog" loading="eager"${dims('/img/blog/blog-hero.jpg')}></div>`
     : '';
   const body = `<main class="blog-main">
 <section class="blog-hero">
@@ -291,14 +391,17 @@ ${CTA_HTML}
 ${NEWSLETTER_HTML}
 </main>`;
   return page(shell, {
-    title: 'Blog | Tradevada',
+    title: 'Wheel Strategy & Options Trading Blog | Tradevada',
     metaHtml: seoMeta({
       title: 'The Tradevada Blog',
-      description: 'Journaling, analytics, and the wheel - for traders who track. Guides and worked examples from Tradevada.',
+      description: 'Guides and worked examples on the wheel strategy, cash-secured puts, covered calls, the Greeks, position sizing and trading psychology.',
       url: `${BASE_URL}/blog/`,
       ogImage: DEFAULT_OG,
       type: 'website',
-    }),
+    }) + '\n' + ldTag({
+      '@context': 'https://schema.org', '@type': 'Blog', name: 'The Tradevada Blog', url: `${BASE_URL}/blog/`, inLanguage: 'en-US', publisher: PUBLISHER,
+      blogPost: posts.map(p => ({'@type': 'BlogPosting', headline: p.title, url: `${BASE_URL}/blog/${p.slug}`, datePublished: p.date, dateModified: p.updated})),
+    }) + '\n' + ldTag(crumbLd([['Home', '/'], ['Blog', '/blog/']])),
     bodyHtml: body,
   });
 }
@@ -308,36 +411,50 @@ function relatedHtml(p, posts) {
   const rest = posts.filter(x => x.slug !== p.slug && x.tag !== p.tag);
   const picks = sameTag.concat(rest).slice(0, 3);
   if (!picks.length) return '';
-  const items = picks.map(x => `<a href="/blog/${x.slug}">${esc(x.title)}</a>`).join('\n');
+  const items = picks.map(x => `<a class="blog-rel-card" href="/blog/${x.slug}">${x.heroImage ? `<img src="${x.heroImage}" alt="" loading="lazy" decoding="async"${dims(x.heroImage)}>` : ''}<span class="blog-rel-body">${x.tag ? `<span class="blog-rel-tag">${esc(x.tag)}</span>` : ''}<span class="blog-rel-title">${esc(x.title)}</span><span class="blog-rel-meta">${x.readMinutes} min read</span></span></a>`).join('\n');
   return `<section class="blog-related">
 <h2>Keep reading</h2>
+<div class="blog-rel-grid">
 ${items}
+</div>
 </section>`;
 }
 
 function buildPost(shell, p, older, newer, posts) {
-  const ld = JSON.stringify({
+  const url = `${BASE_URL}/blog/${p.slug}`;
+  const {html: bodyHtml, toc} = withToc(p.html);
+  const words = p.html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+  const tool = pickTool(p);
+  const ld = ldTag({
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': 'BlogPosting',
     headline: p.title,
-    description: p.description,
+    description: p.metaDescription,
     datePublished: p.date,
+    dateModified: p.updated,
     image: BASE_URL + p.ogImage,
-    mainEntityOfPage: `${BASE_URL}/blog/${p.slug}`,
+    mainEntityOfPage: {'@type': 'WebPage', '@id': url},
+    url,
+    articleSection: p.tag || undefined,
+    wordCount: words,
+    inLanguage: 'en-US',
     author: {'@type': 'Organization', name: 'Tradevada', url: BASE_URL},
-    publisher: {'@type': 'Organization', name: 'Tradevada', url: BASE_URL},
-  });
+    publisher: PUBLISHER,
+  }) + '\n' + ldTag(crumbLd([['Home', '/'], ['Blog', '/blog/'], [p.title, `/blog/${p.slug}`]]));
   const body = `<main class="blog-article">
 <article>
+<nav class="blog-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a>${p.tag ? `<span aria-hidden="true">/</span><span>${esc(p.tag)}</span>` : ''}</nav>
 <header class="blog-article-head">
 ${p.tag ? `<span class="blog-tag tag-${String(p.tag).toLowerCase().replace(/[^a-z]+/g,'-')}">${esc(p.tag)}</span>` : ''}
 <h1>${esc(p.title)}</h1>
 <div class="blog-article-meta">${esc(p.author)} · ${fmtDate(p.date)} · ${p.readMinutes} min read</div>
 </header>
-${p.heroImage ? `<div class="blog-article-hero"><img src="${p.heroImage}" alt="${esc(p.title)}"></div>` : ''}
+${p.heroImage ? `<div class="blog-article-hero"><img src="${p.heroImage}" alt="${esc(p.title)}" fetchpriority="high"${dims(p.heroImage)}></div>` : ''}
+${toc}
 <div class="blog-article-body">
-${p.html}
+${bodyHtml}
 </div>
+<a class="blog-tool" href="${tool.href}"><span class="blog-tool-k">Free tool</span><span class="blog-tool-n">${esc(tool.name)} →</span><span class="blog-tool-b">${esc(tool.blurb)}</span></a>
 ${CTA_HTML}
 ${relatedHtml(p, posts)}
 </article>
@@ -347,15 +464,17 @@ ${newer ? `<a href="/blog/${newer.slug}">${esc(newer.title)} →</a>` : ''}
 </nav>
 </main>`;
   return page(shell, {
-    title: `${p.seoTitle} | Tradevada`,
+    title: (p.seoTitle + ' | Tradevada').length <= 62 ? `${p.seoTitle} | Tradevada` : p.seoTitle,
     metaHtml: seoMeta({
       title: p.title,
-      description: p.description,
-      url: `${BASE_URL}/blog/${p.slug}`,
+      description: p.metaDescription,
+      url,
       ogImage: p.ogImage,
       type: 'article',
       published: p.date,
-    }) + `\n<script type="application/ld+json">${ld}</script>`,
+      modified: p.updated !== p.date ? p.updated : '',
+      section: p.tag,
+    }) + '\n' + ld,
     bodyHtml: body,
   });
 }

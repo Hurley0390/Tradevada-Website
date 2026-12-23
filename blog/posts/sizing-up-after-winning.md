@@ -1,7 +1,9 @@
 ---
 title: Sizing up after a winning streak: the most expensive mistake confident traders make
+seo_title: Sizing Up After a Winning Streak: A Costly Mistake
 slug: sizing-up-after-winning
 description: Six green days in a row. Your conviction is high. Your size goes up. The next loss wipes out a third of the streak. The math of why winners size up, then quietly give it back.
+meta_description: Why traders size up after a winning streak and quietly give it back: the math of the next loss, and a simple sizing rule that protects the streak.
 date: 2026-06-12
 tag: Trading Psychology
 read_minutes: 5

@@ -1,5 +1,6 @@
 ---
 title: Fed days, CPI, NFP: how macro data ripples through your trades
+seo_title: Fed Days, CPI and NFP: How Macro Data Moves Trades
 slug: fed-cpi-nfp-macro-data
 description: Three economic data releases drive most of the volatility in the U.S. stock market. Knowing the schedule and the typical reaction is half the battle.
 date: 2026-06-12

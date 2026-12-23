@@ -1,5 +1,6 @@
 ---
 title: Theta Decay Explained - How Time Pays Option Sellers
+seo_title: Theta Decay Explained: How Time Pays Option Sellers
 slug: theta-decay-explained
 description: What theta decay is, why time decay accelerates near expiration, and how premium sellers turn the clock into an income stream.
 date: 2026-06-09

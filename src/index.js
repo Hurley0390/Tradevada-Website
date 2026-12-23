@@ -62,7 +62,7 @@ export default {
     }
 
     if (url.pathname === "/checkout" || url.pathname === "/checkout.html") {
-      return Response.redirect(url.origin + "/pricing.html", 301);
+      return Response.redirect(url.origin + "/pricing", 301);
     }
 
     if (url.pathname === "/api/contact") {

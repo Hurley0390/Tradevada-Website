@@ -1,5 +1,6 @@
 ---
 title: Cutting losers fast: building the discipline before you need it
+seo_title: Cutting Losers Fast: Building Trading Discipline
 slug: cutting-losers-fast
 description: The trade you can't stomach to close is the one that ends careers. A rules-based framework for exiting losers without ego or hope getting in the way.
 date: 2026-06-12

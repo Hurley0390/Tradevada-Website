@@ -1,5 +1,6 @@
 ---
 title: Volatility cycles: VIX, IV rank, and when to sell premium vs. buy it
+seo_title: Volatility Cycles: VIX, IV Rank and Selling Premium
 slug: volatility-cycles
 description: Volatility moves in cycles. Knowing where you are in the cycle determines whether selling premium is genius or career-ending.
 date: 2026-06-12

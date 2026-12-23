@@ -1,5 +1,6 @@
 ---
 title: 5 Covered Call Mistakes That Quietly Cap Your Returns
+seo_title: 5 Covered Call Mistakes That Cap Your Returns
 slug: covered-call-mistakes
 description: The call side of the wheel looks easy. These five habits are why most traders make less than they should on it.
 date: 2026-06-08
