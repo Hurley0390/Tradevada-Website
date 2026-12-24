@@ -6,7 +6,7 @@ description: The right strike isn't the one with the highest premium. It's the o
 date: 2026-06-12
 tag: Options Education
 read_minutes: 7
-hero_image: /img/blog/strike-selection.jpg
+hero_image: /img/blog/strike-selection-v2.jpg
 ---
 
 Picking a strike is where most option traders make their real money - or quietly lose it.
