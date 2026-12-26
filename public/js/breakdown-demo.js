@@ -28,6 +28,13 @@
   var optRow = function (x) { return R(x[0] + " &middot; " + x[1], x[3]); };
   var PENDING = sum(SHORT, function (s) { return s[2] * 100; });
 
+  function bySym(list) {
+    return ["AAL", "F", "SOFI", "T"].map(function (k) {
+      var l = list.filter(function (x) { return x[1].indexOf(k + " ") === 0; });
+      return l.length ? R(k + " &middot; " + l.length + " contract" + (l.length === 1 ? "" : "s"), sum(l, last)) : null;
+    }).filter(Boolean);
+  }
+
   function realized(from, to, name, title, when, foot) {
     var inR = function (x) { return x[0] >= from && x[0] <= to; };
     var o = OPT.filter(inR), s = STK.filter(inR), p = sum(o, last), g = sum(s, last), n = o.length + s.length;
@@ -35,7 +42,7 @@
       name: name, title: title, value: money(p + g), sub: n + " closed " + when, head: n + " position" + (n === 1 ? "" : "s") + " closed &middot; " + when.replace(/^on /, ""),
       formula: "<strong>Realized P&amp;L</strong> = Net premium kept + Dividends + Stock gains / losses",
       parts: [
-        { l: "Net premium kept", v: p, note: "credits collected minus what you paid to buy back, roll or close early", rows: o.map(optRow) },
+        { l: "Net premium kept", v: p, note: "credits collected minus what you paid to buy back, roll or close early", rows: o.length > 7 ? bySym(o) : o.map(optRow) },
         { l: "Dividends", v: 0, note: "none in this window" },
         { l: "Stock gains / losses", v: g, note: "assigned shares later sold or called away", rows: s.map(function (x) { return R(x[0] + " &middot; " + x[1], x[2]); }) }
       ],
@@ -50,7 +57,7 @@
       sub: annual ? "Monthly ROC × 12" : "Options P&amp;L ÷ average balance", head: "Options P&amp;L over the last 30 days",
       formula: annual ? "<strong>Annualized return</strong> = Monthly ROC × 12" : "<strong>Monthly ROC</strong> = Net options P&amp;L ÷ Average account balance",
       parts: [
-        { l: "Net options P&amp;L", v: net, note: "every option leg closed in the window", rows: OPT.map(optRow) },
+        { l: "Net options P&amp;L", v: net, note: "every option leg closed in the window, by stock", rows: bySym(OPT) },
         { l: "Average account balance", v: AVG_BALANCE, plain: 1, note: "deposits and withdrawals count from the day they happened" }
       ].concat(annual ? [{ l: "Monthly ROC", t: pct(m), v: m, note: money(net) + " ÷ " + money(AVG_BALANCE) }] : []),
       total: [annual ? "Annualized return" : "Monthly ROC", v, pct(v)],
@@ -85,14 +92,14 @@
       return { name: "Capital at risk", title: "Capital at Risk", value: money(t), sub: p.length + " puts secured", head: p.length + " puts secured &middot; collateral if assigned",
         formula: "<strong>Collateral</strong> = Strike × 100 × Contracts",
         parts: p.map(function (x) { return { l: x[0], v: x[1] * 100, plain: 1, note: "$" + x[1].toFixed(2) + " × 100 × 1 contract" }; }),
-        total: ["Capital at risk", t, money(t), 1], adj: [{ l: "Share of your cash in use", t: Math.round(t / CASH * 100) + "%", note: money(t) + " of " + money(CASH) + " total cash" }],
+        total: ["Capital at risk", t, money(t), 1], adj: [{ l: "Free to deploy", t: money(CASH - t), note: money(CASH) + " total cash minus the collateral above" }, { l: "Share of your cash in use", t: Math.round(t / CASH * 100) + "%", note: money(t) + " of " + money(CASH) + " total cash" }],
         foot: "Covered calls are not counted here. Your shares already secure them.", tfoot: "TOTAL COLLATERAL" };
     },
     premium: function () {
       var c = OPT.filter(function (x) { return x[2] === "C"; }), p = OPT.filter(function (x) { return x[2] === "P"; }), a = sum(p, last), b = sum(c, last);
       return { name: "Premium collected", title: "Premium Collected", value: money(a + b), sub: OPT.length + " contracts closed this month", head: OPT.length + " contracts closed &middot; this month",
         formula: "<strong>Premium collected</strong> = From puts (CSPs) + From calls (CCs)",
-        parts: [{ l: "From calls (CCs)", v: b, note: "covered calls, after buybacks", rows: c.map(optRow) }, { l: "From puts (CSPs)", v: a, note: "cash-secured puts, after buybacks", rows: p.map(optRow) }],
+        parts: [{ l: "From calls (CCs)", v: b, note: "covered calls, after buybacks", rows: bySym(c) }, { l: "From puts (CSPs)", v: a, note: "cash-secured puts, after buybacks", rows: bySym(p) }],
         total: ["Premium collected", a + b], adj: [{ l: "Premium still open (pending)", t: money(PENDING), note: "credit on " + SHORT.length + " shorts that have not closed yet, so it is not in the total above" }],
         foot: "The same " + money(a + b) + " shows as net premium kept inside Monthly P&amp;L.", tfoot: "TOTAL PREMIUM" };
     },
@@ -117,6 +124,16 @@
       + '<div class="bd-foot">' + s.foot + '</div></div><div class="bd-tfoot"><span>' + s.tfoot + "</span>" + tot + "</div>";
   }
 
+  // use the room the panel has: open each trade list that fits without scrolling
+  function fill() {
+    var body = panel.querySelector(".bd-body"), h = mid.offsetHeight;
+    panel.querySelectorAll("[data-drill][aria-expanded=false]").forEach(function (b) {
+      var r = document.getElementById(b.getAttribute("aria-controls"));
+      r.classList.add("open");
+      if (body.scrollHeight > body.clientHeight + 1 || mid.offsetHeight > h + 1) r.classList.remove("open"); else b.setAttribute("aria-expanded", "true");
+    });
+  }
+
   var q = function (c) { return tile.querySelector(c); };
   var home = { panel: panel.innerHTML, h: q(".bd-tile-h").innerHTML, v: q(".bd-tile-v").innerHTML, s: q(".bd-tile-s").innerHTML };
   var info = q(".bd-i").outerHTML;
@@ -139,6 +156,7 @@
     q(".bd-tile-v").innerHTML = s ? s.value : home.v;
     q(".bd-tile-s").innerHTML = s ? s.sub : home.s;
     shut(false);
+    if (s && window.matchMedia("(min-width:781px)").matches) fill();
     if (window.matchMedia("(max-width:780px)").matches) mid.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
   });
   var width = innerWidth;
