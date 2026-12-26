@@ -221,7 +221,7 @@ ${BLOG_CSS}
 ${shell.nav}
 ${bodyHtml}
 ${shell.footer}
-<script src="/js/signup-gate.js?v=2"></script>
+<script src="/js/signup-gate.js?v=3"></script>
 </body>
 </html>
 `;

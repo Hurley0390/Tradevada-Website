@@ -20,8 +20,9 @@
     a.removeAttribute("href");
     a.setAttribute("aria-disabled", "true");
     a.setAttribute("tabindex", "-1");
-    // Solid dark with white text: the faded ghost button was unreadable.
-    ["background", "#16161c", "border-color", "#16161c", "color", "#fff", "box-shadow", "none", "opacity", "1"].forEach(function (v, i, arr) {
+    // Solid button on both backgrounds: dark on the light page, white on the dark cards.
+    var bg = a.closest(".cta,.fcta,.cta-strip,.blog-cta,.blog-news,.csp-cta,.tl-cta") ? "#fff" : "#16161c";
+    ["background", bg, "border-color", bg, "color", bg === "#fff" ? "#16131f" : "#fff", "box-shadow", "none", "opacity", "1"].forEach(function (v, i, arr) {
       if (i % 2 === 0) a.style.setProperty(v, arr[i + 1], "important");
     });
     a.style.pointerEvents = "none";
