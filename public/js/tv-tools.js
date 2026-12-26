@@ -3,7 +3,7 @@
   var T = {
     cc: function (i) {
       if (!(i.price > 0 && i.basis > 0 && i.strike > 0 && i.prem >= 0 && i.dte > 0 && i.n > 0)) return null;
-      var sh = 100 * i.n, st = i.prem / i.price, called = (i.strike - i.price + i.prem) / i.price;
+      var sh = 100 * i.n, st = (Math.min(i.strike, i.price) - i.price + i.prem) / i.price, called = (i.strike - i.price + i.prem) / i.price;
       return { income: i.prem * sh, staticRet: st, staticAnn: st * 365 / i.dte, calledRet: called, calledAnn: called * 365 / i.dte,
         protect: i.prem / i.price, be: i.basis - i.prem, profitCalled: (i.strike - i.basis + i.prem) * sh };
     },
@@ -14,8 +14,8 @@
       var capital = i.mode === "put" ? i.newStrike : i.basis;
       var r = { net: net * sh, netPerShare: net, total: total, perDay: net * sh / i.dte,
         ann: net / capital * 365 / i.dte, strikeMove: i.newStrike - i.oldStrike };
-      if (i.mode === "put") r.be = i.newStrike - total;
-      else { r.be = i.basis - total; r.ifCalled = (i.newStrike - r.be) * sh; }
+      if (i.mode === "put") { r.be = i.newStrike - total; r.beBefore = i.oldStrike - i.prior; }
+      else { r.be = i.basis - total; r.beBefore = i.basis - i.prior; r.ifCalled = (i.newStrike - r.be) * sh; }
       return r;
     },
     move: function (i) {
@@ -61,8 +61,11 @@
       if (!r) { v.textContent = ""; v.className = "tl-verdict"; return; }
       var credit = r.net >= 0;
       v.className = "tl-verdict " + (credit ? "ok" : "bad");
-      v.textContent = credit ? "Credit roll: you collect " + usd(r.net) + " and add " + num("rl-dte") + " days."
-        : "Debit roll: this roll costs you " + usd(-r.net) + ". Your breakeven gets worse, not better.";
+      var b0 = usd(r.beBefore), b1 = usd(r.be);
+      var be = (rmode === "put" ? "Breakeven if assigned " : "Cost per share ")
+        + (b0 === b1 ? "stays at " + b1 + "." : (r.be < r.beBefore ? "drops" : "rises") + " from " + b0 + " to " + b1 + ".");
+      v.textContent = (credit ? "Credit roll: you collect " + usd(r.net) + " for a new expiration " + num("rl-dte") + " days out. "
+        : "Debit roll: this roll costs you " + usd(-r.net) + ". ") + be;
     }
   };
   if (rb) {
